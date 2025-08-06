@@ -1,0 +1,32 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import EventCard from '../components/EventCard';
+
+const WorkshopEvents = () => {
+  const [events, setEvents] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetch('http://localhost:5000/api/events')
+      .then(res => res.json())
+      .then(data => setEvents(data.filter(e => e.category === 'workshop')));
+  }, []);
+
+  return (
+    <div style={{ padding: '2rem' }}>
+      <h2>Workshops & Learning</h2>
+      {events.length === 0 ? (
+        <p>No workshops available right now.</p>
+      ) : (
+        events.map(event => <EventCard key={event._id} event={event} />)
+      )}
+      <div style={{ marginTop: '2rem' }}>
+        <button onClick={() => navigate('/add-event?type=workshop')}>
+          ➕ Add Workshop
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default WorkshopEvents;

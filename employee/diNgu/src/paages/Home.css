@@ -1,0 +1,41 @@
+/* src/pages/Home.css */
+
+.home-container {
+  background-image: url('https://images.squarespace-cdn.com/content/v1/58c9fe99f5e231f0df86179b/1504017391390-HK35326DFYJSSYIVZSIO/party.jpg?format=1500w'); /* ✅ Replace this with your image URL */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* Overlay for text visibility */
+.overlay {
+  background-color: rgba(0, 0, 0, 0.6); /* dark transparent layer */
+  padding: 8rem;
+  border-radius: 5px;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Button styling */
+button {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: white;
+  color: #4b0082; /* dark purple text */
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.8s ease;
+}
+
+button:hover {
+  background-color: #070000;
+  color: #2e003e;
+}
